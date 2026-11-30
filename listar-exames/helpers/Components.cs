@@ -172,22 +172,22 @@ public static class Components
         var panels = panelMedicos.Controls.OfType<Panel>();
         TextBox[] textboxMedicos = [.. panels.SelectMany(p => p.Controls.OfType<TextBox>())];
         int index = 0;
-        if (DefinicoesAlteradas(padroes, textboxDefinicoes, textboxMedicos))
+        if (DefinicoesAlteradas(padroes, textboxDefinicoes, textboxMedicos, out string[]? medicos))
         {
-            var medicos = PercorrerTextboxArray(textboxMedicos);
             saida[index++] = new Padroes
             (
                 textboxDefinicoes[0].Text, // Site
                 textboxDefinicoes[1].Text, // Usuario
                 textboxDefinicoes[2].Text, // Senha
                 textboxDefinicoes[3].Text, // EstabelecimentoRequisitado
-                [.. medicos], // MedicoSolicitante
+                [.. medicos ?? []], // MedicoSolicitante
                 textboxDefinicoes[4].Text, // Cid
                 textboxDefinicoes[5].Text, // Prioridade
                 textboxDefinicoes[6].Text  // NivelDeUrgencia
             );
         }
-        var flowLayoutPanels = tabPageProcedimentos.Controls.OfType<FlowLayoutPanel>().FirstOrDefault();
+        
+    var flowLayoutPanels = tabPageProcedimentos.Controls.OfType<FlowLayoutPanel>().FirstOrDefault();
         var panelsProcedimentos = flowLayoutPanels?.Controls.OfType<Panel>().ToArray() ?? [];
         var textBoxesProcedimentos = panelsProcedimentos.SelectMany(panel => panel.Controls.OfType<TextBox>()).ToArray();
         var procedimentosSaida = new List<Procedimento>();
@@ -242,19 +242,21 @@ public static class Components
         }
         return false;
     }
-    private static bool DefinicoesAlteradas(Padroes? padroes, TextBox[] textboxDefinicoes, TextBox[] textboxMedicos)
+    private static bool DefinicoesAlteradas(Padroes? padroes, TextBox[] textboxDefinicoes, TextBox[] textboxMedicos, out string[]? medicos)
     {
+        medicos = PercorrerTextboxArray(textboxMedicos);
         if (padroes?.Site != textboxDefinicoes[0].Text ||
              padroes?.Usuario != textboxDefinicoes[1].Text ||
-             padroes?.Senha != textboxDefinicoes[2].Text ||
+             padroes?.Senha != textboxDefinicoes[2].Text  ||
              padroes?.EstabelecimentoRequisitado != textboxDefinicoes[3].Text ||
              padroes?.Cid != textboxDefinicoes[4].Text ||
              padroes?.Prioridade != textboxDefinicoes[5].Text ||
              padroes?.NivelDeUrgencia != textboxDefinicoes[6].Text) { return true; }
-        var medicos = PercorrerTextboxArray(textboxMedicos);
-
+        
         if (!(padroes?.Medicos ?? []).SequenceEqual(medicos))
+        {
             return true;
+        }   
         return false;
     }
     private static Control[] CriarControlesProcedimentos(List<Procedimento>? procedimentos)

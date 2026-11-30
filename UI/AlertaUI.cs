@@ -63,13 +63,13 @@ public class AlertaUI : UI
         };
         lblIcone = new Label
         {
-            Font = new Font("Segoe UI", 22, FontStyle.Bold),
+            Font = new Font("Segoe UI", 11, FontStyle.Bold),
             Size = new Size(40, 40),
             Location = new Point(20, 20)
         };
         lblTitulo = new Label
         {
-            Font = new Font("Segoe UI", 11, FontStyle.Bold),
+            Font = new Font("Segoe UI", 12, FontStyle.Bold),
             AutoSize = true,
             Location = new Point(70, 15)
         };
@@ -89,6 +89,7 @@ public class AlertaUI : UI
             Cursor = Cursors.Hand,
             Size = new Size(35, 35),
             Location = new Point(320, 5),
+            Font = new Font("Segoe UI", 11)
         };
         btnFechar.FlatAppearance.BorderSize = 0;
         btnFechar.FlatAppearance.MouseOverBackColor = Color.FromArgb(40, Color.DodgerBlue);

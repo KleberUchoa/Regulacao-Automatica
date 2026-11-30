@@ -243,7 +243,7 @@ public partial class FormPrincipal : Form
             DataSource = padroes.Medicos?.ToList() ?? [],
             Font = fonte
         };
-        cmbMedicos.CreateControl();
+        cmbMedicos.CreateControl(); //força a criação do controle para que o BeginInvoke funcione corretamente
         cmbMedicos.BeginInvoke(new Action(() =>
         {
             cmbMedicos.SelectedIndex = 0;
@@ -261,7 +261,7 @@ public partial class FormPrincipal : Form
         );
         txtId.Enabled = false;
         txtId.Visible = false;
-        btnAdicionarAtendimento.Enabled = false; // Desabilita o botão "Adicionar Atendimento" enquanto o formulário está aberto
+        btnAdicionarAtendimento?.Enabled = false; // Desabilita o botão "Adicionar Atendimento" enquanto o formulário está aberto
 
         btnAdicionarProcedimento = Components.CriarButton(
             new Point(4, 5),
@@ -396,7 +396,7 @@ public partial class FormPrincipal : Form
         ComboBox cmbProcedimento = new()
         {
             Name = "cmbProcedimento",
-            Width = 460,
+            Width = 400,
             Left = 5,
             Top = 4,
             DropDownStyle = ComboBoxStyle.DropDown,
