@@ -79,7 +79,6 @@ public partial class FormPrincipal : Form
             listaFoiSalva = false;
         }
     }
-    
     private void BtnSalvarListaDeAtendimento_Click(object? sender, EventArgs e)
     {
         //clique explícito do usuário: salva sempre, mesmo que listaFoiModificada
@@ -203,8 +202,7 @@ public partial class FormPrincipal : Form
         else
             atendimentos.Add(atendimento); //Adiciona o novo atendimento
         DestruirFormularioAdicionarAtendimento();
-        if (btnAdicionarAtendimento is not null)
-            btnAdicionarAtendimento.Enabled = true;
+        btnAdicionarAtendimento?.Enabled = true;
     }
     private void BtnRecuperarAtendimento_Click(object? sender, EventArgs e)
     {
@@ -322,7 +320,7 @@ public partial class FormPrincipal : Form
         }
         return listArquivos;
     }
-    private async void BtnAdicionarProcedimento_Click(object? sender, EventArgs e)
+    private async void  BtnAdicionarProcedimento_Click(object? sender, EventArgs e)
     {
         AdicionarLinhaProcedimento(procedimentosCarregados);
     }
@@ -335,10 +333,18 @@ public partial class FormPrincipal : Form
 
         if (hResposta == DialogResult.OK)
         {
-            if (btnAdicionarAtendimento is not null)
-                btnAdicionarAtendimento.Enabled = true;
             DestruirFormularioAdicionarAtendimento();
+            btnAdicionarAtendimento?.Enabled = true;
+            editMode = false;
         }
+    }
+    private void CarregaDataSourceCmbMedicos(Padroes? padroes)
+    {
+        if (padroes is null || cmbMedicos is null)
+            return;
+        cmbMedicos?.DataSource = padroes.Medicos?.ToList();
+        cmbMedicos?.CreateControl();
+        cmbMedicos?.BeginInvoke(new Action(() => cmbMedicos.SelectedItem = padroes.Medicos?.FirstOrDefault()));
     }
     private void BtnDefinirPadroes_Click(object? sender, EventArgs e)
     {
@@ -352,12 +358,7 @@ public partial class FormPrincipal : Form
                 if (obj is Padroes padrao)
                 {
                     padroesCarregados = padrao;
-                    if (cmbMedicos != null)
-                    {
-                        cmbMedicos.DataSource = padroesCarregados?.Medicos?.ToList();
-                        cmbMedicos.CreateControl();
-                        cmbMedicos.BeginInvoke(new Action(() => cmbMedicos.SelectedItem = padroesCarregados?.Medicos?.FirstOrDefault()));
-                    }
+                    CarregaDataSourceCmbMedicos(padroesCarregados);
                     SalvarPadroes(padroesCarregados);
                 }
                 else if (obj is List<Procedimento> procedimentos)
@@ -400,6 +401,14 @@ public partial class FormPrincipal : Form
                 cmb.SelectedValue = "";
             cmb.SelectedValue = resultado;
         }
+    }
+    private void AtualizaDataSourceCmbMedicos(string[]? medicos)    
+    {
+        if (cmbMedicos is null)
+            return;
+        cmbMedicos.DataSource = medicos?.ToList() ?? [];
+        cmbMedicos.CreateControl();
+        cmbMedicos.BeginInvoke(new Action(() => cmbMedicos.SelectedItem = medicos?.FirstOrDefault()));
     }
     private void ProcurarProcedimento(List<Procedimento> procedimentos, string value, out string resultado)
     {

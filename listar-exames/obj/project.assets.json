@@ -457,8 +457,8 @@
     },
     "regulacao.core/1.0.0": {
       "type": "project",
-      "path": "../regulacao.Core/regulacao.core.csproj",
-      "msbuildProject": "../regulacao.Core/regulacao.core.csproj"
+      "path": "../regulacao.core/regulacao.core.csproj",
+      "msbuildProject": "../regulacao.core/regulacao.core.csproj"
     },
     "UI/1.0.0": {
       "type": "project",
