@@ -12,13 +12,15 @@ public class FormularioAgendamentoPage
     private readonly DateTime? data;
     private readonly LogService? log;
     private readonly string? nomePaciente;
+    private readonly int quantidadeVagasSolitadas;
     public FormularioAgendamentoPage() { }
-    public FormularioAgendamentoPage(BrowserSession session, DateTime? dataAgendamento, String? nomePaciente, LogService? log)
+    public FormularioAgendamentoPage(BrowserSession session, DateTime? dataAgendamento, String? nomePaciente, int quantidadeVagasSolicitadas, LogService? log)
     {
         this.session = session;
         data = dataAgendamento;
         this.log = log;
         this.nomePaciente = nomePaciente;
+        this.quantidadeVagasSolitadas = quantidadeVagasSolicitadas;
     }
     public async Task PreencherFormulario(Padroes padroes)
     {
@@ -51,7 +53,7 @@ public class FormularioAgendamentoPage
             string dataDesejada = data?.ToString("dd/MM/yyyy") ?? "";
             bool encontrou = false;
 
-            var linhas = field.Locator("table.table-condensed tbody tr");
+            var linhas = field.Locator("table.table-condensed tbody tr"); //todas as linhas da data do agendamento
             await Assertions.Expect(linhas.Nth(0)).ToBeVisibleAsync();
             int count = await linhas.CountAsync();
             for (int j = 0; j < count; j++)
@@ -59,6 +61,11 @@ public class FormularioAgendamentoPage
                 var linha = linhas.Nth(j);
                 var radioInput = linha.Locator("td").Nth(0).Locator("input[type='radio']");
                 var dataTabela = (await linha.Locator("td").Nth(1).InnerTextAsync()).Trim().Split(' ')[0];
+                var qtdNaData = (await linha.Locator("td").Nth(5).InnerTextAsync()).Trim();
+
+                int quantidadeVagas = int.TryParse(qtdNaData, out int result) ? result : 0;
+                
+                
 
                 Debug.WriteLine($"Desejada: {dataDesejada}");
                 Debug.WriteLine($"Tabela:   {data}");
@@ -67,7 +74,13 @@ public class FormularioAgendamentoPage
                 {
                     await Assertions.Expect(radioInput).ToBeVisibleAsync();
                     await radioInput.CheckAsync();
-                    encontrou = true;
+                    
+                    if (quantidadeVagas < quantidadeVagasSolitadas)
+                    {
+                        encontrou = false;
+                    }
+                    else
+                        encontrou = true;
                     break;
                 }
             }
