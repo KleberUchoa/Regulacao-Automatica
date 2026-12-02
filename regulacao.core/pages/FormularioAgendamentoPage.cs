@@ -12,7 +12,7 @@ public class FormularioAgendamentoPage
     private readonly DateTime? data;
     private readonly LogService? log;
     private readonly string? nomePaciente;
-    private readonly int quantidadeVagasSolitadas;
+    private readonly int quantidadeVagasSolicitadas;
     public FormularioAgendamentoPage() { }
     public FormularioAgendamentoPage(BrowserSession session, DateTime? dataAgendamento, String? nomePaciente, int quantidadeVagasSolicitadas, LogService? log)
     {
@@ -20,7 +20,7 @@ public class FormularioAgendamentoPage
         data = dataAgendamento;
         this.log = log;
         this.nomePaciente = nomePaciente;
-        this.quantidadeVagasSolitadas = quantidadeVagasSolicitadas;
+        this.quantidadeVagasSolicitadas = quantidadeVagasSolicitadas;
     }
     public async Task PreencherFormulario(Padroes padroes)
     {
@@ -65,22 +65,18 @@ public class FormularioAgendamentoPage
 
                 int quantidadeVagas = int.TryParse(qtdNaData, out int result) ? result : 0;
                 
-                
-
-                Debug.WriteLine($"Desejada: {dataDesejada}");
-                Debug.WriteLine($"Tabela:   {data}");
+                //Debug.WriteLine($"Desejada: {dataDesejada}");
+                //Debug.WriteLine($"Tabela:   {data}");
 
                 if (dataDesejada == dataTabela)
                 {
                     await Assertions.Expect(radioInput).ToBeVisibleAsync();
                     await radioInput.CheckAsync();
                     
-                    if (quantidadeVagas < quantidadeVagasSolitadas)
+                    if (quantidadeVagas >= quantidadeVagasSolicitadas) //garante que a quantidade de vagas solicitadas seja menor ou igual a quantidade de vagas disponíveis
                     {
-                        encontrou = false;
-                    }
-                    else
                         encontrou = true;
+                    }
                     break;
                 }
             }
