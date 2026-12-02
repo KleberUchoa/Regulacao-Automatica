@@ -126,3 +126,4 @@ C:\Users\kleber\Desktop\Regulacao-Automatica\regulacao.Core\obj\Release\net10.0-
 C:\Users\kleber\Desktop\Regulacao-Automatica\regulacao.Core\obj\Release\net10.0-windows10.0.26100.0\refint\regulacao.core.dll
 C:\Users\kleber\Desktop\Regulacao-Automatica\regulacao.Core\obj\Release\net10.0-windows10.0.26100.0\regulacao.core.pdb
 C:\Users\kleber\Desktop\Regulacao-Automatica\regulacao.Core\obj\Release\net10.0-windows10.0.26100.0\ref\regulacao.core.dll
+C:\Users\kleber\Desktop\Regulacao-Automatica\regulacao.core\obj\Release\net10.0-windows10.0.26100.0\regulaca.F7B6108F.Up2Date

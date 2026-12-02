@@ -170,7 +170,7 @@ public class FormularioAtendimentoPage
                     log?.AdicionarLinha("Alerta de Erro não encontrado");
                 continue;
             }  
-            var formularioAgendamento = new FormularioAgendamentoPage(browserSession, at.DataAtendimento, nomePaciente, log);
+            var formularioAgendamento = new FormularioAgendamentoPage(browserSession, at.DataAtendimento, nomePaciente, at?.Procedimentos?.Count ?? 0, log);
             await formularioAgendamento.PreencherFormulario(padroes);
         }
     }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("listar-exames")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+be049336a4a74a49be14dc3cfbd3ec6e6406ea00")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2f0bbf91a5a6f046440751a56d76ed96565cdad6")]
 [assembly: System.Reflection.AssemblyProductAttribute("listar-exames")]
 [assembly: System.Reflection.AssemblyTitleAttribute("listar-exames")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
